@@ -4,24 +4,36 @@
 
 Peeve is an AI support agent that SaaS companies add to their own product. It answers customers inside the app and hands a conversation to a person when it should.
 
-This plugin connects Claude to your Peeve workspace at **`https://mcp.peeve.ai`**, so you can run support from Claude: see which hand-offs are waiting, read the conversation behind one and reply to the customer, work your leads, check analytics and usage, and manage settings and your team.
+This plugin connects your AI agent (Claude, Hermes Agent, OpenClaw or any MCP client) to your Peeve workspace at **`https://mcp.peeve.ai`**, so you can run support from the agent: see which hand-offs are waiting, read the conversation behind one and reply to the customer, work your leads, check analytics and usage, and manage settings and your team.
 
 - Product: [peeve.ai/mcp](https://peeve.ai/mcp/)
 - Docs: [MCP overview](https://docs.peeve.ai/mcp/overview) · [every tool](https://docs.peeve.ai/mcp/tools/handoffs) · [roles and plans](https://docs.peeve.ai/mcp/permissions)
 - Privacy: [peeve.ai/legal/privacy](https://peeve.ai/legal/privacy/) · Terms: [peeve.ai/legal/terms](https://peeve.ai/legal/terms/) · Support: [peeve.ai/contact](https://peeve.ai/contact/)
+
+## Install
+
+The server is hosted: **`https://mcp.peeve.ai`** (Streamable HTTP, OAuth sign-in). Nothing runs on your machine.
+
+- **Claude:** add the Peeve connector from the Claude directory, or in Claude Code: `claude mcp add --transport http peeve https://mcp.peeve.ai`
+- **Hermes Agent:** `hermes plugins install peeve`, then sign in with `hermes mcp login peeve`. Without the plugin: `hermes mcp add peeve --url https://mcp.peeve.ai --auth oauth`
+- **OpenClaw:** install the Peeve plugin from ClawHub, then sign in with `openclaw mcp login peeve`. Without the plugin: `openclaw mcp set peeve '{"url":"https://mcp.peeve.ai","transport":"streamable-http","auth":"oauth"}'`
+- **Any other MCP client:** add `https://mcp.peeve.ai` as a remote server; the client opens the Peeve sign-in.
+
+This repository holds the package for each client: `.claude-plugin/` and `.mcp.json` (Claude), `plugin.json` and `mcp.json` (Agent Plugins, read by Hermes Agent), and `openclaw.plugin.json` (OpenClaw). All of them point at the same server and contain no code.
 
 ## How it connects
 
 You sign in with your Peeve account. There is no API key or token to paste.
 
 - At sign-in you choose **read only**, or **read and make changes**. A read-only connection never offers a tool that changes anything.
-- Claude acts **as you, with your workspace role** (owner, admin, responder, developer or viewer), and reaches only the workspace you picked. A tool your role or plan does not allow is not offered. If your role changes, Claude's reach changes on its next call; if you leave the workspace, the connection stops working.
-- You can disconnect at any time, in Claude or in Peeve under Settings → Personal tokens → Connected assistants.
+- The agent acts **as you, with your workspace role** (owner, admin, responder, developer or viewer), and reaches only the workspace you picked. A tool your role or plan does not allow is not offered. If your role changes, the agent's reach changes on its next call; if you leave the workspace, the connection stops working.
+- You can disconnect at any time, in your agent or in Peeve under Settings → Personal tokens → Connected assistants.
 - Every tool call is recorded in the workspace's activity log, with the tool, the outcome and who made it.
+- Peeve counts tool calls per workspace for its own product analytics (which tool and whether it worked), never per person and never with what the call contained. See the [privacy policy](https://peeve.ai/legal/privacy/).
 
 ## What it can do in your name
 
-These tools act on your behalf. Each is offered only to roles that can do the same in the Peeve dashboard, and only on a connection allowed to make changes. Tools that change or replace existing data are marked destructive, so Claude asks you to confirm before it runs them.
+These tools act on your behalf. Each is offered only to roles that can do the same in the Peeve dashboard, and only on a connection allowed to make changes. Tools that change or replace existing data are marked destructive, so the agent asks you to confirm before it runs them. Hermes Agent asks before every call that can change data, and refuses those calls in unattended runs.
 
 ### Send messages to people
 
@@ -57,13 +69,13 @@ Resolving, assigning and unassigning hand-offs (`peeve_resolve_handoff`, `peeve_
 
 ## What it only reads
 
-Everything else reads, and changes nothing: the hand-off inbox and its conversations, sessions, contacts (including an export of one contact), leads, meetings, analytics, feedback, usage, invoices, team, notifications, settings, activity and audit logs. Exports and reads return data to Claude only.
+Everything else reads, and changes nothing: the hand-off inbox and its conversations, sessions, contacts (including an export of one contact), leads, meetings, analytics, feedback, usage, invoices, team, notifications, settings, activity and audit logs. Exports and reads return data to your agent only.
 
 ## What it never does
 
 - It never asks for a password, an API key or a token for another service, and never calls an address you supply. Connectors to other services are set up in the Peeve dashboard only.
 - It cannot delete your workspace or your Peeve account.
-- Peeve never uses what Claude reads through it for advertising, never sells it, and never trains AI models on it. See the [privacy policy](https://peeve.ai/legal/privacy/).
+- Peeve never uses what your agent reads through it for advertising, never sells it, and never trains AI models on it. See the [privacy policy](https://peeve.ai/legal/privacy/).
 
 ## Peeve Docs MCP
 
