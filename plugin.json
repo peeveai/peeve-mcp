@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "peeve",
+  "version": "1.0.0",
+  "description": "Run your Peeve support workspace from your AI agent: answer customer hand-offs, review conversations, leads and analytics, and manage settings and your team, as you, with your own role.",
+  "author": {
+    "name": "Peeve",
+    "url": "https://peeve.ai"
+  },
+  "homepage": "https://peeve.ai/mcp/",
+  "repository": "https://github.com/peeveai/peeve-mcp",
+  "keywords": ["customer-support", "helpdesk", "hand-offs", "support-inbox", "mcp"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "peeve": { "trust": "untrusted" }
+      }
+    }
+  }
+}
