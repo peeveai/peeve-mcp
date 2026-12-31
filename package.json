@@ -1,6 +1,6 @@
 {
   "name": "@peeve/peeve",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run your Peeve support workspace from your AI agent: answer customer hand-offs, review conversations, leads and analytics, and manage settings and your team, as you, with your own role.",
   "author": "Peeve",
   "homepage": "https://peeve.ai/mcp/",

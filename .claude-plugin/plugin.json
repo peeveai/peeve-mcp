@@ -1,7 +1,7 @@
 {
   "name": "peeve",
   "description": "Run your Peeve support workspace from Claude: answer customer hand-offs, review conversations, leads and analytics, and manage settings and your team, as you, with your own role.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Peeve",
     "url": "https://peeve.ai"
