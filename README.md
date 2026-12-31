@@ -1,75 +1,74 @@
-# Peeve MCP
+# Peeve
 
 [![Peeve Docs MCP connector](https://glama.ai/mcp/connectors/ai.peeve.docs/peeve-docs-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.peeve.docs/peeve-docs-mcp)
 
-Peeve is an AI support agent for SaaS. This repository documents Peeve's hosted [remote MCP servers](https://peeve.ai/mcp/) so clients such as Claude, Cursor, ChatGPT and Claude Code can connect over a URL.
+Peeve is an AI support agent that SaaS companies add to their own product. It answers customers inside the app and hands a conversation to a person when it should.
+
+This plugin connects Claude to your Peeve workspace at **`https://mcp.peeve.ai`**, so you can run support from Claude: see which hand-offs are waiting, read the conversation behind one and reply to the customer, work your leads, check analytics and usage, and manage settings and your team.
 
 - Product: [peeve.ai/mcp](https://peeve.ai/mcp/)
-- Docs: [MCP overview](https://docs.peeve.ai/mcp/overview) · [Connect a client](https://docs.peeve.ai/mcp/connect-a-client)
-- Glama: [Peeve Docs MCP connector](https://glama.ai/mcp/connectors/ai.peeve.docs/peeve-docs-mcp)
+- Docs: [MCP overview](https://docs.peeve.ai/mcp/overview) · [every tool](https://docs.peeve.ai/mcp/tools/handoffs) · [roles and plans](https://docs.peeve.ai/mcp/permissions)
+- Privacy: [peeve.ai/legal/privacy](https://peeve.ai/legal/privacy/) · Terms: [peeve.ai/legal/terms](https://peeve.ai/legal/terms/) · Support: [peeve.ai/contact](https://peeve.ai/contact/)
+
+## How it connects
+
+You sign in with your Peeve account. There is no API key or token to paste.
+
+- At sign-in you choose **read only**, or **read and make changes**. A read-only connection never offers a tool that changes anything.
+- Claude acts **as you, with your workspace role** (owner, admin, responder, developer or viewer), and reaches only the workspace you picked. A tool your role or plan does not allow is not offered. If your role changes, Claude's reach changes on its next call; if you leave the workspace, the connection stops working.
+- You can disconnect at any time, in Claude or in Peeve under Settings → Personal tokens → Connected assistants.
+- Every tool call is recorded in the workspace's activity log, with the tool, the outcome and who made it.
+
+## What it can do in your name
+
+These tools act on your behalf. Each is offered only to roles that can do the same in the Peeve dashboard, and only on a connection allowed to make changes. Tools that change or replace existing data are marked destructive, so Claude asks you to confirm before it runs them.
+
+### Send messages to people
+
+- `peeve_reply_handoff` sends your reply to the customer, on the channel they wrote from (in-app chat, email, WhatsApp and so on), signed with your name.
+- `peeve_send_handoff_to_helpdesk` sends a hand-off to a connected channel: it opens a Zendesk ticket, posts to Slack (replies in that thread reach the customer), or sends it by email or WhatsApp.
+- `peeve_open_hubspot_ticket` creates a ticket in your HubSpot account for a hand-off.
+- `peeve_invite_teammate` emails an invitation to join the workspace.
+
+### Delete data
+
+These cannot be undone.
+
+- `peeve_delete_session_data` deletes the workspace's conversations, sessions, hand-offs and their attachments.
+- `peeve_erase_contact` permanently erases one customer and everything Peeve holds about them.
+- `peeve_delete_walkthrough` deletes a recorded walkthrough of your product and its transcript.
+
+### Change who has access
+
+- `peeve_invite_teammate`, `peeve_set_teammate_role` and `peeve_revoke_invite` add people to the workspace, change a teammate's role, or cancel an invitation.
+- `peeve_create_personal_token` and `peeve_revoke_personal_token` create or revoke your own API tokens.
+- `peeve_disconnect_assistant` disconnects an AI assistant from the workspace.
+- `peeve_revoke_access_method` closes one way Peeve can sign in to your product.
+- `peeve_rotate_workspace_key` and `peeve_rotate_identity_secret` replace the workspace's keys or its identity verification secret; anything still using the old one stops working.
+- `peeve_set_sso_settings` changes single sign-on for the workspace.
+
+### Payments
+
+None. No tool charges a card, changes a plan, starts a checkout, buys credits or approves a refund; those stay in the Peeve dashboard. `peeve_open_billing_portal` only returns a link to the billing portal for the owner to open in their own browser.
+
+### Other changes inside your workspace
+
+Resolving, assigning and unassigning hand-offs (`peeve_resolve_handoff`, `peeve_assign_handoff`, `peeve_unassign_handoff`, `peeve_unlink_handoff_integration`); saved replies (`peeve_create_saved_reply`, `peeve_update_saved_reply`, `peeve_set_saved_reply_status`); saving a contact detail from a hand-off (`peeve_add_contact_detail`); flagging a session for review (`peeve_report_session`); leads (`peeve_set_lead_status`, `peeve_update_lead_fields`, `peeve_set_lead_research`); meeting pre-qualification (`peeve_save_prequal_setup`); the savings-estimate numbers (`peeve_set_value_assumptions`); the satisfaction survey (`peeve_set_nps_enabled`); workspace settings and product address (`peeve_update_workspace_settings`, `peeve_set_product_url`), some of which change what your customers see; walkthroughs (`peeve_start_walkthrough`, `peeve_stop_walkthrough`); notifications (`peeve_set_notification_preferences`, `peeve_set_notification_recipients`, `peeve_mark_notifications_read`); and your own profile (`peeve_update_my_profile`).
+
+## What it only reads
+
+Everything else reads, and changes nothing: the hand-off inbox and its conversations, sessions, contacts (including an export of one contact), leads, meetings, analytics, feedback, usage, invoices, team, notifications, settings, activity and audit logs. Exports and reads return data to Claude only.
+
+## What it never does
+
+- It never asks for a password, an API key or a token for another service, and never calls an address you supply. Connectors to other services are set up in the Peeve dashboard only.
+- It cannot delete your workspace or your Peeve account.
+- Peeve never uses what Claude reads through it for advertising, never sells it, and never trains AI models on it. See the [privacy policy](https://peeve.ai/legal/privacy/).
 
 ## Peeve Docs MCP
 
-Search and read Peeve's documentation — install, REST API, MCP, and pricing — from any MCP client. No authentication.
+A separate, public server for reading Peeve's documentation (install, REST API, MCP, pricing) from any MCP client. No sign-in.
 
-- **Endpoint:** `https://docs.peeve.ai/mcp`
-- **Transport:** Streamable HTTP
-- **Auth:** none
-
-### Connect
-
-**Claude Code**
-
-```bash
-claude mcp add --transport http peeve-docs https://docs.peeve.ai/mcp
-```
-
-**Cursor**
-
-Add a custom MCP server with URL `https://docs.peeve.ai/mcp`, or use this install link:
-
-[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=peeve-docs&config=eyJ1cmwiOiJodHRwczovL2RvY3MucGVldmUuYWkvbWNwIn0%3D)
-
-**Claude or ChatGPT**
-
-Add `https://docs.peeve.ai/mcp` as a custom MCP connector. No token is required.
-
-**Any MCP client**
-
-Point the client at `https://docs.peeve.ai/mcp` over Streamable HTTP. The server answers an MCP `initialize` request with no credential.
-
-## Workspace MCP (product)
-
-Connect a teammate's assistant to a Peeve workspace so it can use the product over MCP.
-
-- **Endpoint:** `https://mcp.peeve.ai/{workspace}`
-- **Transport:** HTTP JSON-RPC
-- **Auth:** `Authorization: Bearer` with a teammate API token (`pv_ut_…`) from the workspace. Replace `{workspace}` with the workspace UUID from Settings → Workspace.
-
-Signed-in customers use `https://mcp.peeve.ai/{workspace}/me` (OAuth). A named contact uses `https://mcp.peeve.ai/{workspace}/u/{contact}`. See the [workspace endpoint](https://docs.peeve.ai/mcp/workspace-endpoint) and [connect a client](https://docs.peeve.ai/mcp/connect-a-client) docs for the credential each address takes.
-
-### Connect
-
-**Claude Code**
-
-```bash
-claude mcp add --transport http peeve https://mcp.peeve.ai/<workspace-id> \
-  --header "Authorization: Bearer <token>"
-```
-
-**A client that can send a header**
-
-```json
-{
-  "mcpServers": {
-    "peeve": {
-      "url": "https://mcp.peeve.ai/<workspace-id>",
-      "headers": {
-        "Authorization": "Bearer <token>"
-      }
-    }
-  }
-}
-```
-
-Replace `<workspace-id>` and `<token>` with values from your workspace. Never commit a real token. If the client cannot send a custom header, see [Connect a client](https://docs.peeve.ai/mcp/connect-a-client) for a local bridge.
+- **Endpoint:** `https://docs.peeve.ai/mcp` (Streamable HTTP, no auth)
+- **Claude Code:** `claude mcp add --transport http peeve-docs https://docs.peeve.ai/mcp`
+- **Cursor:** [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=peeve-docs&config=eyJ1cmwiOiJodHRwczovL2RvY3MucGVldmUuYWkvbWNwIn0%3D)
